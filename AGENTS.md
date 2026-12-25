@@ -109,6 +109,7 @@ sh check.sh
 
 - main 브랜치에 커밋을 올리면 `.github/workflows/publish.yml`이 사이트를 만들어 GitHub Pages에 올립니다. 저장소가 비공개인 동안에는 이 작업이 건너뛰어집니다.
 - 커밋에는 GitHub가 주는 `users.noreply.github.com` 주소를 씁니다. 커밋에 적힌 이름과 주소는 누구나 볼 수 있습니다.
+- 새로 받은 폴더에는 작성자 설정이 없습니다. 커밋하기 전에 `git config --local`로 `user.name`과 `user.email`을 먼저 넣고, 올리기 전에 `git log -1 --format='%an %ae'`로 확인합니다.
 - 올리기가 실패하면 Actions의 기록에서 이유를 읽고 고칩니다. 실패한 동안에는 예전 사이트가 그대로 보입니다.
 
 ## 6. 올린 뒤 확인하기
