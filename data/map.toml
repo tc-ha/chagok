@@ -22,6 +22,12 @@
 # change = "무엇을 바꿨는지"
 # why = "왜 바꿨는지"
 
-fields = []
-links = []
-log = []
+[[fields]]
+id = "money"
+name = "경제"
+posts = ["government-bond"]
+
+[[log]]
+date = 2026-12-25
+change = "경제 분야로 지도를 시작했습니다."
+why = "첫 글이 나라가 돈을 빌리는 방법을 다룹니다. 글이 한 편뿐이라 갈래는 아직 만들지 않았습니다."
