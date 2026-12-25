@@ -1,0 +1,47 @@
+# 블로그 설정. 주소와 이름은 여기서만 바꾸면 된다.
+baseURL = 'https://example.com/'
+title = '차곡차곡'
+locale = 'ko-KR'
+defaultContentLanguage = 'ko'
+hasCJKLanguage = true
+timeZone = 'Asia/Seoul'
+# 글의 분류는 data/map.toml의 지도가 맡는다.
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  author = 'tcha'
+  description = '알게 된 것을 한 편씩 정리해 지도에 놓습니다.'
+
+[permalinks.page]
+  posts = '/posts/:contentbasename/'
+
+[[menus.main]]
+  name = '지도'
+  pageRef = '/'
+  weight = 1
+[[menus.main]]
+  name = '기록'
+  pageRef = '/record'
+  weight = 2
+[[menus.main]]
+  name = '소개'
+  pageRef = '/about'
+  weight = 3
+
+[markup.goldmark.extensions.cjk]
+  enable = true
+  escapedSpace = true
+# 따옴표를 쓴 그대로 둔다. 자동으로 바꾸면 한글 조사 앞에서 짝이 맞지 않는다.
+[markup.goldmark.extensions.typographer]
+  disable = true
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+# 글 안의 링크를 블로그가 놓인 주소에 맞춰 고쳐 준다.
+[markup.goldmark.renderHooks.link]
+  useEmbedded = 'always'
+[markup.highlight]
+  noClasses = false
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html']

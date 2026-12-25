@@ -1,0 +1,117 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181c;--soft:#5b6069;--line:#dfe2e6;--tint:#eef0f2;--branch:#a9afb8}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#eceae6;--soft:#a3a8b0;--line:#33373d;--tint:#292d32;--branch:#626872}}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid #2f7fd0;outline-offset:3px}
+h1,h2,h3,.name{font-family:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif;line-height:1.35;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:0 0 .5em}
+
+/* 모든 화면에 같은 위쪽 줄이 있고, 블로그 이름은 늘 같은 자리에 있다 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1040px;margin:0 auto;padding:14px 20px}
+.name{font-weight:900;font-size:1.3rem;margin:0;text-decoration:none}
+.top nav{display:flex;flex:none;gap:4px}
+.top nav a{white-space:nowrap;padding:8px 10px;text-decoration:none;font-size:1rem}
+.top nav a[aria-current]{font-weight:700}
+.text{max-width:700px;margin:0 auto;padding:0 20px}
+.m{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--soft);font-size:.95rem;margin:0}
+
+/* 첫 화면: 가지 지도, 가장 최근 글 */
+.wide-text{max-width:1040px;margin:0 auto;padding:0 20px}
+.intro{color:var(--soft);line-height:1.65;margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.all{font:inherit;font-size:.95rem;color:var(--ink);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.all[hidden]{display:none}
+.map,.map ul{list-style:none;margin:0;padding:0}
+.map a,.map summary{text-decoration:none;cursor:pointer}
+.map .field{margin:0 0 34px;scroll-margin-top:16px}
+.map h2{font-weight:900;font-size:1.75rem;line-height:1.3;margin:0}
+/* 가지: 줄마다 위에서 내려와 옆으로 꺾이는 선을 하나씩 그린다. 줄 높이는 --row */
+.map{--row:46px;--in:36px}
+.map .field>ul>li{position:relative;padding-left:var(--in)}
+.map .field>ul>li::before,.map .in li::before{content:"";position:absolute;left:var(--at);top:0;width:var(--arm);height:calc(var(--row)/2 + 1px);border:solid var(--branch);border-width:0 0 2px 2px;border-bottom-left-radius:9px}
+.map .field>ul>li:not(:last-child)::after,.map .in li:not(:last-child)::after{content:"";position:absolute;left:var(--at);top:0;bottom:0;border-left:2px solid var(--branch)}
+.map .field>ul>li{--at:9px;--arm:17px}
+.map summary{display:flex;align-items:baseline;gap:9px;width:fit-content;min-height:var(--row);padding:7px 0;line-height:32px;list-style:none;position:relative}
+.map summary::-webkit-details-marker{display:none}
+.map .node{position:absolute;left:-13px;top:calc(var(--row)/2 - 10px);width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--bg)}
+.map .node::before,.map .node::after{content:"";position:absolute;left:4px;top:7px;width:8px;height:2px;background:var(--ink)}
+.map .node::after{transform:rotate(90deg)}
+.map details[open] .node::after{display:none}
+.map .n{font-size:1.25rem;font-weight:700;padding-left:17px}
+.map .c{color:var(--soft);font-size:.95rem;white-space:nowrap}
+.map .field>ul>.one{padding-left:calc(var(--in) + 17px);padding-top:calc((var(--row) - 28px)/2);padding-bottom:calc((var(--row) - 28px)/2);line-height:28px}
+.map .dot{position:absolute;left:28px;top:calc(var(--row)/2 - 5px);width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.map summary:hover .n,.map a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.map summary:focus-visible{outline:3px solid #2f7fd0;outline-offset:2px;border-radius:4px}
+.map .in{padding:0 0 16px 17px}
+.map .learned{color:var(--soft);line-height:1.6;margin:0 0 4px}
+.map .in li{--row:40px;--at:1px;--arm:14px;position:relative;padding:6px 0 6px 24px;line-height:28px}
+.map .in a{font-size:1.06rem}
+.map .also{display:block;color:var(--soft);font-size:.92rem;line-height:1.5;margin-bottom:4px}
+.small{font-family:inherit;font-size:.95rem;font-weight:600;color:var(--soft);margin:0 0 6px}
+.last{border-top:1px solid var(--line);margin-top:34px;padding-top:24px}
+.last p{margin:0 0 .5em;max-width:40em}
+.title{font-family:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif;font-weight:900;font-size:1.5rem;line-height:1.4;text-wrap:balance}
+.title a{text-decoration:none}
+.title a:hover,.year a:hover{text-decoration:underline}
+.year h2{font-family:inherit;font-size:.95rem;font-weight:600;color:var(--soft);margin:0 0 6px}
+.year ul{list-style:none;margin:0 0 30px;padding:0}
+.year li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;line-height:1.6}
+.year li a{text-decoration:none;font-size:1.06rem}
+.year time{flex:none;white-space:nowrap;color:var(--soft);font-size:.92rem}
+.record dt{color:var(--soft);font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
+.record dd{margin:4px 0 22px}
+.body .record p{margin:0 0 .3em}
+
+/* 글 화면 */
+.cover{padding:clamp(26px,6vw,56px) 0 0}
+.cover .s{font-size:1.15rem;line-height:1.65;margin:0 0 1em}
+.cover .text::after{content:"";display:block;border-bottom:1px solid var(--line);padding-top:26px}
+.body{padding-top:34px;font-size:1.06rem}
+.body h2{font-weight:700;font-size:1.5rem;margin:2.2em 0 .6em}
+.body h3{font-weight:700;font-size:1.2rem;margin:1.9em 0 .5em}
+.body p{margin:0 0 1.25em;text-wrap:pretty}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 1.25em}
+.body li{margin-bottom:.4em}
+.body blockquote{margin:1.8em 0;padding:18px 22px;background:var(--tint);border-radius:5px}
+.body blockquote p:last-child{margin:0}
+figure{margin:2em 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:5px}
+figcaption{color:var(--soft);font-size:.93rem;line-height:1.6;margin-top:10px;text-align:center}
+.scroll{overflow-x:auto;margin:1.8em 0}
+table{border-collapse:collapse;width:100%;font-size:.98rem;line-height:1.55}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+code{font-size:.92em;background:var(--tint);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--tint);padding:16px 18px;border-radius:5px;line-height:1.6}
+pre code{background:none;padding:0;overflow-wrap:normal}
+hr{border:0;border-top:1px solid var(--line);margin:2.6em 0}
+.footnotes{font-size:.95rem;color:var(--soft)}
+.also h2{margin-bottom:4px}
+.text.also{margin-top:48px}
+.text.also p{margin:0;line-height:1.7}
+.near{margin-top:40px}
+.near p{border-top:1px solid var(--line);margin:0;padding:14px 0;line-height:1.6}
+.near span{display:block;color:var(--soft);font-size:.92rem}
+.near a{text-decoration:none;font-size:1.06rem}
+.near a:hover{text-decoration:underline}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;max-width:1040px;margin:64px auto 0;padding:14px 20px 40px;color:var(--soft);font-size:.93rem}
+footer p{margin:0}
+
+@media(min-width:860px){
+  .map .field{display:grid;grid-template-columns:200px 1fr;margin-bottom:26px}
+  .map h2{display:flex;align-items:center;gap:14px;height:var(--row);white-space:nowrap}
+  .map h2::after{content:"";flex:1;height:2px;background:var(--branch)}
+  .map .dot{left:29px}
+  .map .field>ul>li{--at:0px;--arm:23px}
+  .map .field>ul>li:first-child::before{border-left:0;border-radius:0}
+  .map .field>ul>li:first-child::after{top:calc(var(--row)/2)}
+  .map summary{max-width:264px}
+  .map .in{margin:calc(var(--row)*-1 + 9px) 0 0 270px;padding:0 0 14px;position:relative}
+  .many{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .many .field{grid-template-columns:152px 1fr;align-content:start}
+  .many h2{font-size:1.5rem;gap:10px}
+  .many summary{max-width:none}
+  .many .in{margin:0;padding:0 0 16px 17px}
+}

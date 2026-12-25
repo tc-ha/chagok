@@ -1,0 +1,26 @@
+{{- /* 글 폴더에 넣은 그림을 화면 크기에 맞게 줄여서 넣는다.
+       사진은 다시 저장하므로 촬영 위치 같은 정보가 함께 지워진다. */ -}}
+{{- $dest := .Destination -}}
+{{- $src := $dest }}{{ $w := 0 }}{{ $h := 0 -}}
+{{- if not (urls.Parse $dest).IsAbs -}}
+  {{- $img := .PageInner.Resources.Get $dest -}}
+  {{- if not $img -}}
+    {{- errorf "그림 파일이 글 폴더에 없습니다: %s (%s)" $dest .PageInner.File.Path -}}
+  {{- else if in (slice "svg" "gif") $img.MediaType.SubType -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else if eq $img.MediaType.Suffixes (slice "svg") -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else if strings.HasSuffix (lower $dest) ".svg" -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else -}}
+    {{- $img = $img | images.Filter images.AutoOrient -}}
+    {{- $img = $img.Resize (printf "%dx webp q84" (math.Min $img.Width 1440 | int)) -}}
+    {{- $src = $img.RelPermalink }}{{ $w = $img.Width }}{{ $h = $img.Height -}}
+  {{- end -}}
+{{- end -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }} loading="lazy">
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

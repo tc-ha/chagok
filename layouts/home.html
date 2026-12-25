@@ -1,0 +1,34 @@
+{{ define "main" }}
+<div class="wide-text">
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $branches := 0 }}{{ range hugo.Data.map.fields }}{{ $branches = add $branches (len (.branches | default slice)) }}{{ end }}
+  <div class="intro"><span>{{ site.Params.description }}</span>{{ if $branches }}<button type="button" class="all" hidden>모두 펼치기</button>{{ end }}</div>
+{{- with $posts }}
+  {{ partial "map.html" . }}
+
+  {{- $new := index . 0 }}
+  <section class="last">
+    <h2 class="small">가장 최근에 넣은 글</h2>
+    <p class="title"><a href="{{ $new.RelPermalink }}">{{ $new.Title }}</a></p>
+    {{- with $new.RawSummary }}<p class="s">{{ . }}</p>{{ end }}
+    <p class="m">{{ with partial "place.html" $new }}<a href="#{{ (or .branch .field).id }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end }}<time datetime="{{ $new.Date.Format "2006-01-02" }}">{{ $new.Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ $new.ReadingTime }}분</span></p>
+  </section>
+  {{- if $branches }}
+  <script>
+  (box => {
+    const all = [...box.querySelectorAll('.map details')], button = box.querySelector('.all');
+    const label = () => { button.textContent = all.every(d => d.open) ? '모두 접기' : '모두 펼치기'; };
+    button.hidden = false;
+    button.addEventListener('click', () => { const open = !all.every(d => d.open); all.forEach(d => { d.open = open; }); label(); });
+    all.forEach(d => d.addEventListener('toggle', label));
+    // 글 화면에서 넘어오면 그 글이 있는 갈래를 펼쳐 둔다.
+    const place = () => { const d = all.find(d => d.id === location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } };
+    addEventListener('hashchange', place); place();
+  })(document.currentScript.parentElement);
+  </script>
+  {{- end }}
+{{- else }}
+  <p>첫 글을 쓰고 있습니다. 완성되면 지도의 첫 가지가 됩니다.</p>
+{{- end }}
+</div>
+{{ end }}

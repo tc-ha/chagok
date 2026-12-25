@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="text body">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- $log := hugo.Data.map.log }}
+  {{- with $log }}
+  <dl class="record">
+  {{- range $i, $_ := . }}
+    {{- with index $log (sub (sub (len $log) 1) $i) }}
+    <dt><time datetime="{{ (time .date).Format "2006-01-02" }}">{{ (time .date).Format "2006년 1월 2일" }}</time></dt>
+    <dd><p><strong>{{ .change }}</strong></p><p>{{ .why }}</p></dd>
+    {{- end }}
+  {{- end }}
+  </dl>
+  {{- else }}
+  <p>아직 기록이 없습니다.</p>
+  {{- end }}
+</div>
+{{ end }}

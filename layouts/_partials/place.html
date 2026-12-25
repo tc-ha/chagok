@@ -1,0 +1,11 @@
+{{- /* 이 글이 놓인 분야와 갈래, 이어지는 분야를 data/map.toml에서 찾아 돌려준다. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $map := hugo.Data.map -}}
+{{- $place := dict -}}
+{{- range $f := $map.fields -}}
+  {{- if in ($f.posts | default slice) $slug }}{{ $place = dict "field" $f }}{{ end -}}
+  {{- range $b := $f.branches }}{{ if in $b.posts $slug }}{{ $place = dict "field" $f "branch" $b }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $links := slice -}}
+{{- range $map.links }}{{ if eq .post $slug }}{{ $why := .why }}{{ range where $map.fields "id" .to }}{{ $links = $links | append (dict "id" .id "name" .name "why" $why) }}{{ end }}{{ end }}{{ end -}}
+{{- return merge $place (dict "links" $links) -}}

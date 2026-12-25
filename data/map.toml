@@ -1,0 +1,27 @@
+# 지식 지도의 구조. 글과 따로 두어서, 여기를 어떻게 바꿔도 글의 주소는 그대로다.
+# 고르는 방법은 AGENTS.md에 있다. 사이트를 만들 때 이 파일을 바로 읽으므로 따로 그릴 것은 없다.
+#
+# [[fields]]                     분야. 처음 놓은 순서를 바꾸지 않는다
+# id = "money"                   영문 이름. 화면에는 나오지 않고, 정한 뒤에는 바꾸지 않는다
+# name = "경제"
+# posts = ["insurance"]          아직 갈래에 들지 않은 글의 폴더 이름
+#
+# [[fields.branches]]            바로 위 분야의 갈래
+# id = "borrowing"
+# name = "빚과 위험 나누기"
+# learned = "큰 부담도 여럿이 나눠 지면 감당할 수 있다."    모아 보니 알게 된 것 한 문장
+# posts = ["government-bond", "stock-company"]
+#
+# [[links]]                      다른 분야로 이어지는 글
+# post = "government-bond"
+# to = "war"                     이어지는 분야의 id
+# why = "전쟁 비용 때문에 빌리기 시작했다"
+#
+# [[log]]                        구조를 바꿀 때마다 맨 아래에 하나씩 더한다
+# date = 2026-12-24
+# change = "무엇을 바꿨는지"
+# why = "왜 바꿨는지"
+
+fields = []
+links = []
+log = []

@@ -1,0 +1,33 @@
+{{- /* 가지 지도. 처음에는 분야와 갈래만 보이고, 갈래를 누르면 알게 된 것과 글 제목이 나온다. */ -}}
+{{- partial "check.html" . -}}
+{{- $pages := dict }}{{ range . }}{{ $pages = merge $pages (dict .File.ContentBaseName .) }}{{ end -}}
+{{- /* 줄이 많아지면 넓은 화면에서 분야를 두 줄로 놓아 한 화면에 들어오게 한다. */ -}}
+{{- $rows := 0 }}{{ range hugo.Data.map.fields }}{{ $rows = add $rows (len (.branches | default slice)) (len (.posts | default slice)) }}{{ end -}}
+<ul class="map{{ if gt $rows 14 }} many{{ end }}">
+{{- range hugo.Data.map.fields }}
+  <li class="field" id="{{ .id }}">
+    <h2>{{ .name }}</h2>
+    <ul>
+    {{- range .branches }}
+      <li>
+        <details id="{{ .id }}">
+          <summary><span class="node"></span><span class="n">{{ .name }}</span><span class="c">{{ len .posts }}편</span></summary>
+          <div class="in">
+            <p class="learned">{{ .learned }}</p>
+            <ul>
+            {{- range .posts }}{{ with index $pages . }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{- range (partial "place.html" .).links }}<span class="also">{{ .name }}: {{ .why }}</span>{{ end }}</li>
+            {{- end }}{{ end }}
+            </ul>
+          </div>
+        </details>
+      </li>
+    {{- end }}
+    {{- range .posts }}{{ with index $pages . }}
+      <li class="one"><span class="dot"></span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}{{ end }}
+    </ul>
+  </li>
+{{- end }}
+</ul>

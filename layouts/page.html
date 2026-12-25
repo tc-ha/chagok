@@ -1,0 +1,44 @@
+{{ define "main" }}
+<article>
+{{- if eq .Section "posts" }}
+  <header class="cover">
+    <div class="text">
+      <h1>{{ .Title }}</h1>
+      {{- with .RawSummary }}
+      <p class="s">{{ . }}</p>
+      {{- end }}
+      <p class="m">
+        {{- with partial "place.html" . }}<a href="{{ site.Home.RelPermalink }}#{{ (or .branch .field).id }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
+      </p>
+    </div>
+  </header>
+  <div class="text body">
+    {{ .Content }}
+  </div>
+  {{- with (partial "place.html" .).links }}
+  <section class="text also">
+    <h2 class="small">다른 분야로 이어지는 곳</h2>
+    {{- range . }}
+    <p><a href="{{ site.Home.RelPermalink }}#{{ .id }}">{{ .name }}</a>: {{ .why }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- if or .NextInSection .PrevInSection }}
+  <nav class="text near" aria-label="앞뒤 글">
+  {{- with .NextInSection }}
+    <p><span>다음 글</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end }}
+  {{- with .PrevInSection }}
+    <p><span>이전 글</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  {{- end }}
+  </nav>
+  {{- end }}
+{{- else }}
+  <div class="text body">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+{{- end }}
+</article>
+{{ end }}
