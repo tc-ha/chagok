@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--bg:#fff;--ink:#17181c;--soft:#5b6069;--line:#dfe2e6;--tint:#eef0f2;--branch:#a9afb8}
-@media(prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#eceae6;--soft:#a3a8b0;--line:#33373d;--tint:#292d32;--branch:#626872}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#17181c;--soft:#5b6069;--line:#dfe2e6;--tint:#eef0f2;--branch:#a9afb8;--pen:1}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#eceae6;--soft:#a3a8b0;--line:#33373d;--tint:#292d32;--branch:#626872;--pen:.65}}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -10,7 +10,9 @@ h1{font-weight:900;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:0 0 .5em}
 
 /* 모든 화면에 같은 위쪽 줄이 있고, 블로그 이름은 늘 같은 자리에 있다 */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1040px;margin:0 auto;padding:14px 20px}
-.name{font-weight:900;font-size:1.3rem;margin:0;text-decoration:none}
+.name{position:relative;z-index:0;font-weight:900;font-size:1.3rem;margin:0;text-decoration:none}
+/* 이름 아래쪽에 형광펜으로 한 번 그은 띠. 글자 뒤에 깔고, 어두운 화면에서는 --pen으로 옅게 한다 */
+.name::before{content:"";position:absolute;z-index:-1;left:-.3em;right:-.34em;bottom:.07em;height:.46em;opacity:var(--pen);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23d97757' d='M5.2 6.2C28 4.4 60 5 96 3.4 134 1.7 166 2.4 199 .6L197.6 7.4 196.8 12.2 194.2 18.4C168 18.6 138 18.6 102 20.2 66 21.7 32 21.4 .8 23.4L2 17.6 2.9 12.4Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .top nav{display:flex;flex:none;gap:4px}
 .top nav a{white-space:nowrap;padding:8px 10px;text-decoration:none;font-size:1rem}
 .top nav a[aria-current]{font-weight:700}
