@@ -9,7 +9,7 @@ const terms = JSON.parse($('#terms').textContent) || {}, known = new Set();
 for (const sec of secs) {
   for (const word of known) {
     const walk = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT); let t;
-    while ((t = walk.nextNode())) { if (!t.data.includes(word) || t.parentElement.closest('h2,strong,figure,table,button,mark')) continue;
+    while ((t = walk.nextNode())) { if (!t.data.includes(word) || t.parentElement.closest('h2,.ans,strong,figure,table,button,mark')) continue;
       const at = t.splitText(t.data.indexOf(word)); at.splitText(word.length); const b = document.createElement('button'); b.type = 'button'; b.className = 'term'; b.textContent = word; b.setAttribute('aria-expanded', 'false'); at.replaceWith(b); break; }
   }
   sec.querySelectorAll('strong').forEach(s => { if (terms[s.textContent]) known.add(s.textContent); });

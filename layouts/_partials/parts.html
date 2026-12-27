@@ -1,12 +1,13 @@
-{{- /* 글을 소제목마다 나누고, 앞머리의 marks에 적힌 문장에 형광펜을 긋는다.
+{{- /* 글을 소제목마다 나누고, 앞머리의 marks에 적힌 문장에 형광펜을 긋고, answers의 짧은 답을 소제목 밑에 넣는다.
        돌려주는 것: secs(부분마다의 본문), heads(소제목의 주소, 이름, 짧은 이름), foot(각주), marked(형광펜 글자 수) */ -}}
 {{- $p := . -}}
 {{- $split := split .Content `<div class="footnotes"` -}}
 {{- $foot := "" }}{{ if gt (len $split) 1 }}{{ $foot = printf `<div class="footnotes"%s` (index $split 1) }}{{ end -}}
 {{- $raw := split (index $split 0) "<h2 " -}}
-{{- $names := .Params.sections | default slice }}{{ $marks := .Params.marks | default slice -}}
+{{- $answers := .Params.answers | default slice }}{{ $names := .Params.sections | default slice }}{{ $marks := .Params.marks | default slice -}}
 {{- if ne (len $names) (sub (len $raw) 1) }}{{ errorf "%s: sections에는 소제목과 같은 수(%d개)의 짧은 이름을 적습니다." $p.File.Path (sub (len $raw) 1) }}{{ end -}}
 {{- if ne (len $marks) (len $raw) }}{{ errorf "%s: marks에는 첫 부분과 소제목마다 한 문장씩 모두 %d개를 적습니다." $p.File.Path (len $raw) }}{{ end -}}
+{{- if and $answers (ne (len $answers) (len $names)) }}{{ errorf "%s: answers에는 소제목과 같은 수(%d개)의 짧은 답을 적습니다." $p.File.Path (len $names) }}{{ end -}}
 {{- $secs := slice }}{{ $heads := slice }}{{ $n := 0 -}}
 {{- range $i, $s := $raw -}}
   {{- with index $marks $i -}}
@@ -19,6 +20,7 @@
     {{- $h := index (findRESubmatch `^id="([^"]*)">(.*?)</h2>` $s 1) 0 -}}
     {{- $heads = $heads | append (dict "id" (index $h 1) "name" (index $h 2 | plainify | htmlUnescape) "short" (index $names (sub $i 1))) -}}
     {{- $s = print "<h2 " $s -}}
+    {{- with $answers }}{{ $s = replace $s "</h2>" (printf `</h2><p class="ans">%s</p>` (htmlEscape (index . (sub $i 1)))) 1 }}{{ end -}}
   {{- end -}}
   {{- $secs = $secs | append $s -}}
 {{- end -}}

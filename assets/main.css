@@ -63,6 +63,8 @@ h1{font-weight:900;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:0 0 .5em}
 .body p{margin:0 0 1.45em;text-wrap:pretty}
 .body h2,.body h3{font-family:inherit}
 .body h2{font-weight:800;font-size:clamp(1.5rem,4.6vw,1.85rem);line-height:1.35;letter-spacing:-.02em;margin:3.4em 0 .8em;scroll-margin-top:76px}
+/* 소제목 밑의 짧은 답 한 줄 */
+.body h2:has(+.ans){margin-bottom:.4em}.body .ans{font-size:1.12em;line-height:1.65;font-weight:500;color:var(--soft);margin-bottom:1.5em;text-wrap:pretty}
 .body ul,.body ol{padding-left:1.25em;margin:0 0 1.45em}.body li{margin-bottom:.45em}
 .body strong{font-weight:800}
 sup{line-height:0;font-size:.72em;vertical-align:.42em}
@@ -107,12 +109,12 @@ mark.wait{background-size:0% 46%}mark{transition:background-size .9s cubic-bezie
 .pens[data-on]{display:flex;position:sticky;bottom:18px;z-index:7;width:max-content;margin:0 auto;background:var(--ink);border-radius:99px;padding:4px}
 .pens button{border:0;background:none;color:var(--bg);min-height:44px;padding:0 18px;border-radius:99px;cursor:pointer;font-size:.97rem;font-weight:600;white-space:nowrap}
 .pens button[aria-pressed=true]{background:var(--mark);color:#17181c}
-.short .sec>*:not(h2):not(.key):not(.more){display:none}
+.short .sec:not(.all)>*:not(h2):not(.key):not(.more){display:none}
 .short .key{font-size:1.12em;line-height:1.75;margin-bottom:.4em}
 .short .body h2{margin:1.9em 0 .4em;font-size:1.12rem;color:var(--soft);letter-spacing:0}
 .short .footnotes,.short .side{visibility:hidden;max-height:0;overflow:hidden;margin:0}.short .key .rest{display:none}
 .more{display:none}.short .more{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:.25em;font-size:.95rem}
-.short .sec.all>*:not(.more){display:block}.short .sec.all .rest{display:inline}.short .sec.all>.more{display:inline-flex}
+.short .sec.all .rest{display:inline}.short .sec.all>.more{display:inline-flex}
 @media(prefers-reduced-motion:reduce){mark{transition:none}}
 .body h3{font-weight:700;font-size:1.2rem;margin:1.9em 0 .5em}
 .body blockquote{margin:1.8em 0;padding:18px 22px;background:var(--tint);border-radius:5px}
