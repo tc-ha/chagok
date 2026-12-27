@@ -1,23 +1,37 @@
 {{ define "main" }}
 <article>
 {{- if eq .Section "posts" }}
-  <header class="cover">
-    <div class="text">
-      <h1>{{ .Title }}</h1>
-      {{- with .RawSummary }}
-      <p class="s">{{ . }}</p>
-      {{- end }}
-      <p class="m">
-        {{- with partial "place.html" . }}<a href="{{ site.Home.RelPermalink }}#{{ (or .branch .field).id }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
-      </p>
-    </div>
+{{- $t := partial "parts.html" . }}
+  <button class="where" type="button" data-min="{{ .ReadingTime }}" aria-expanded="false" aria-label="차례 펼치기"><b></b><span></span><i></i></button>
+  <div class="post">
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{- with .RawSummary }}
+    <p class="s">{{ . }}</p>
+    {{- end }}
+    <p class="m">
+      {{- with partial "place.html" . }}<a href="{{ site.Home.RelPermalink }}#{{ (or .branch .field).id }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
+    </p>
   </header>
-  <div class="text body">
-    {{ .Content }}
+  <nav class="toc" aria-label="차례">
+    <ol>
+      <li><a href="#start"><span>시작하며</span></a></li>
+      {{- range $t.heads }}
+      <li><a href="#{{ .id | safeURL }}"><span>{{ .short }}</span></a></li>
+      {{- end }}
+    </ol>
+    <p class="left"></p>
+  </nav>
+  <div class="body">
+  {{- range $i, $s := $t.secs }}
+  <section class="sec"{{ if not $i }} id="start"{{ end }}>{{ $s | safeHTML }}</section>
+  {{- end }}
+  {{ $t.foot | safeHTML }}
   </div>
+  <aside class="side" aria-label="각주"></aside>
   {{- with (partial "place.html" .).links }}
-  <section class="text also">
+  <section class="also">
     <h2 class="small">다른 분야로 이어지는 곳</h2>
     {{- range . }}
     <p><a href="{{ site.Home.RelPermalink }}#{{ .id }}">{{ .name }}</a>: {{ .why }}</p>
@@ -25,7 +39,7 @@
   </section>
   {{- end }}
   {{- if or .NextInSection .PrevInSection }}
-  <nav class="text near" aria-label="앞뒤 글">
+  <nav class="near" aria-label="앞뒤 글">
   {{- with .NextInSection }}
     <p><span>다음 글</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
   {{- end }}
@@ -34,6 +48,9 @@
   {{- end }}
   </nav>
   {{- end }}
+  </div>
+  <div class="pens" role="group" aria-label="읽는 방식"><button type="button" data-v="all" aria-pressed="true">다 읽기 {{ .ReadingTime }}분</button><button type="button" data-v="short" aria-pressed="false">형광펜만 {{ math.Ceil (div (float $t.marked) 500) }}분</button></div>
+  <script type="application/json" id="terms">{{ .Params.terms | default dict | jsonify | safeJS }}</script>
 {{- else }}
   <div class="text body">
     <h1>{{ .Title }}</h1>
@@ -42,3 +59,4 @@
 {{- end }}
 </article>
 {{ end }}
+{{ define "script" }}{{ if eq .Section "posts" }}{{ with resources.Get "post.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}{{ end }}

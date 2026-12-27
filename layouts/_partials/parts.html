@@ -1,0 +1,25 @@
+{{- /* 글을 소제목마다 나누고, 앞머리의 marks에 적힌 문장에 형광펜을 긋는다.
+       돌려주는 것: secs(부분마다의 본문), heads(소제목의 주소, 이름, 짧은 이름), foot(각주), marked(형광펜 글자 수) */ -}}
+{{- $p := . -}}
+{{- $split := split .Content `<div class="footnotes"` -}}
+{{- $foot := "" }}{{ if gt (len $split) 1 }}{{ $foot = printf `<div class="footnotes"%s` (index $split 1) }}{{ end -}}
+{{- $raw := split (index $split 0) "<h2 " -}}
+{{- $names := .Params.sections | default slice }}{{ $marks := .Params.marks | default slice -}}
+{{- if ne (len $names) (sub (len $raw) 1) }}{{ errorf "%s: sections에는 소제목과 같은 수(%d개)의 짧은 이름을 적습니다." $p.File.Path (sub (len $raw) 1) }}{{ end -}}
+{{- if ne (len $marks) (len $raw) }}{{ errorf "%s: marks에는 첫 부분과 소제목마다 한 문장씩 모두 %d개를 적습니다." $p.File.Path (len $raw) }}{{ end -}}
+{{- $secs := slice }}{{ $heads := slice }}{{ $n := 0 -}}
+{{- range $i, $s := $raw -}}
+  {{- with index $marks $i -}}
+    {{- $n = add $n (strings.RuneCount .) }}{{ $m := htmlEscape . -}}
+    {{- if ne (strings.Count $m $s) 1 }}{{ errorf "%s: 형광펜 문장이 그 부분의 본문에 한 번 나와야 합니다: %s" $p.File.Path . }}{{ end -}}
+    {{- $s = replace $s $m (printf "<mark>%s</mark>" $m) -}}
+  {{- end -}}
+  {{- $s = replace $s `<sup id` "&#8288;<sup id" -}}
+  {{- if $i -}}
+    {{- $h := index (findRESubmatch `^id="([^"]*)">(.*?)</h2>` $s 1) 0 -}}
+    {{- $heads = $heads | append (dict "id" (index $h 1) "name" (index $h 2 | plainify | htmlUnescape) "short" (index $names (sub $i 1))) -}}
+    {{- $s = print "<h2 " $s -}}
+  {{- end -}}
+  {{- $secs = $secs | append $s -}}
+{{- end -}}
+{{- return dict "secs" $secs "heads" $heads "foot" $foot "marked" $n -}}
