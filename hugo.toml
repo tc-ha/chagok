@@ -1,5 +1,5 @@
 # 블로그 설정. 주소와 이름은 여기서만 바꾸면 된다.
-baseURL = 'https://example.com/'
+baseURL = 'https://revisited.fyi/'
 title = 'Revisited'
 locale = 'ko-KR'
 defaultContentLanguage = 'ko'

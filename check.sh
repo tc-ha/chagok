@@ -1,9 +1,10 @@
 #!/bin/sh
 # 사이트를 만들고 올려도 되는지 확인한다. 쓰는 법: sh check.sh [사이트 주소]
+# 주소를 적지 않으면 hugo.toml에 적힌 주소로 만든다.
 # 글과 지도가 어긋나 있으면 hugo가 멈추고 이유를 알려 준다.
 set -eu
 cd "$(dirname "$0")"
-hugo --cleanDestinationDir --baseURL "${1:-http://localhost:1313/}"
+hugo --cleanDestinationDir ${1:+--baseURL "$1"}
 
 bad=0
 stop() { echo "멈춤: $1"; bad=1; }
