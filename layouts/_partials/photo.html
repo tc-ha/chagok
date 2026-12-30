@@ -1,0 +1,24 @@
+{{- /* 제목 자리의 사진. 글 앞머리의 photo에 적힌 것을 확인하고, 화면 크기마다 쓸 파일을 만들어 돌려준다.
+       사진이 없는 글은 아무것도 돌려주지 않고, 화면은 사진 없이 그려진다. */ -}}
+{{- $p := . }}{{ $out := false -}}
+{{- with .Params.photo -}}
+  {{- $f := . -}}
+  {{- range slice "file" "alt" "caption" "by" "source" "license" -}}
+    {{- if not (index $f .) }}{{ errorf "%s: photo에 %s가 없습니다. 적는 법은 AGENTS.md의 '제목 자리의 사진'에 있습니다." $p.File.Path . }}{{ end -}}
+  {{- end -}}
+  {{- if and (hasPrefix .license "CC BY") (not .license_url) }}{{ errorf "%s: %s 사진에는 license_url에 사용 조건의 주소를 적습니다." $p.File.Path .license }}{{ end -}}
+  {{- with $p.Resources.Get .file -}}
+    {{- $img := . | images.Filter images.AutoOrient }}{{ $set := slice }}{{ $src := "" -}}
+    {{- if lt $img.Width 1180 }}{{ warnf "%s: 사진의 가로가 1180픽셀보다 작아 넓은 화면에서 흐려 보일 수 있습니다." $p.File.Path }}{{ end -}}
+    {{- range slice 800 1180 1600 2360 -}}
+      {{- if le . $img.Width -}}
+        {{- $r := $img.Resize (printf "%dx webp q80" .) }}{{ $src = $r.RelPermalink }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $set }}{{ $r := $img.Resize (printf "%dx webp q80" $img.Width) }}{{ $src = $r.RelPermalink }}{{ $set = slice (printf "%s %dw" $r.RelPermalink $img.Width) }}{{ end -}}
+    {{- $out = merge $f (dict "src" $src "srcset" (delimit $set ", ") "w" $img.Width "h" $img.Height "focus" (or $f.focus "50% 50%" | safeCSS)) -}}
+  {{- else -}}
+    {{- errorf "사진 파일이 글 폴더에 없습니다: %s (%s)" .file $p.File.Path -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

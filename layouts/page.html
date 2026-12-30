@@ -2,6 +2,10 @@
 <article>
 {{- if eq .Section "posts" }}
 {{- $t := partial "parts.html" . }}
+{{- $photo := partial "photo.html" . }}
+  {{- with $photo }}
+  <figure class="photo"><img src="{{ .src }}" srcset="{{ .srcset }}" sizes="(min-width:1180px) 1180px, 100vw" width="{{ .w }}" height="{{ .h }}" alt="{{ .alt }}" style="object-position:{{ .focus }}" fetchpriority="high" aria-describedby="credit"></figure>
+  {{- end }}
   <button class="where" type="button" data-min="{{ .ReadingTime }}" aria-expanded="false" aria-label="차례 펼치기"><b></b><span></span><i></i></button>
   <div class="post">
   <header>
@@ -14,6 +18,9 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
     </p>
   </header>
+  {{- with $photo }}
+  <p class="credit" id="credit">{{ .caption }}. <a href="{{ .source }}">사진 {{ .by }}</a>, {{ with .license_url }}<a href="{{ . }}">{{ $photo.license }}</a>, 화면에 맞게 자름{{ else }}{{ $photo.license }}{{ end }}</p>
+  {{- end }}
   <nav class="toc" aria-label="차례">
     <ol>
       <li><a href="#start"><span>시작하며</span></a></li>

@@ -2,6 +2,15 @@
 title: "국채는 왜 생겼나"
 date: 2026-12-25
 summary: "베네치아는 전쟁 비용을 시민에게 강제로 빌렸고, 원금을 다 갚는 대신 해마다 이자를 주면서 그 빚을 사고팔 수 있게 했다."
+photo:
+  file: photo.jpg
+  alt: "하얀 돌다리가 넓은 물길을 가로지르고, 다리 위에는 사람들이, 아래에는 곤돌라와 배가 지나간다"
+  caption: "베네치아 대운하에 놓인 리알토 다리, 2022년 7월"
+  by: "Helena Jankovičová Kováčová"
+  source: "https://www.pexels.com/photo/gondolas-on-canal-in-venice-13644896/"
+  license: "Pexels 사용 조건"
+  license_url: "https://www.pexels.com/license/"
+  focus: "50% 70%"
 sections:  # 옆 칸 차례에 쓸 짧은 이름. 본문의 ## 소제목과 순서와 수가 같아야 한다
   - 함대의 실패
   - 빌린 이유

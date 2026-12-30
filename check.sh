@@ -8,7 +8,7 @@ hugo --cleanDestinationDir ${1:+--baseURL "$1"}
 
 bad=0
 stop() { echo "멈춤: $1"; bad=1; }
-grep -rn '·' content data/map.toml && stop "가운뎃점이 있습니다."
+grep -rnI '·' content data/map.toml && stop "가운뎃점이 있습니다."
 grep -rnE '^draft: *true' content && stop "초안으로 표시된 글이 있습니다. 넣을 때 draft 줄을 지웁니다."
 grep -rnIE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|01[016789]-?[0-9]{3,4}-?[0-9]{4}' content data hugo.toml && stop "메일 주소나 전화번호로 보이는 것이 있습니다."
 [ "$bad" = 0 ] || exit 1

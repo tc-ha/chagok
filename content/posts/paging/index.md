@@ -2,6 +2,15 @@
 title: "전화가 오면 통신망은 내 위치를 어떻게 찾나"
 date: 2026-12-29
 summary: "쓰지 않는 휴대폰이 어느 기지국 옆에 있는지 통신망은 모른다. 휴대폰은 넓은 구역을 벗어날 때만 알리고, 전화가 오면 통신망이 그 구역의 기지국 모두에서 부른다."
+photo:
+  file: photo.jpg
+  alt: "파란 하늘 아래 기둥 꼭대기에 길쭉한 흰 안테나가 빙 둘러 달려 있고, 새 몇 마리가 앉아 있다"
+  caption: "휴대폰 기지국의 안테나, 2026년 2월"
+  by: "Edvin Gál"
+  source: "https://www.pexels.com/photo/cell-tower-against-clear-blue-sky-36178997/"
+  license: "Pexels 사용 조건"
+  license_url: "https://www.pexels.com/license/"
+  focus: "50% 18%"
 sections:
   - 번호와 장소
   - 도시 전체
