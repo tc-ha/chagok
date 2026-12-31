@@ -30,7 +30,7 @@ posts = ["government-bond"]
 [[fields]]
 id = "tech"
 name = "기술"
-posts = ["packet-switching", "paging", "voting-computers", "twitter-timeline"]
+posts = ["packet-switching", "paging", "voting-computers", "twitter-timeline", "graceful-shutdown"]
 
 [[log]]
 date = 2026-12-25
