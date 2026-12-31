@@ -12,6 +12,13 @@
     {{- range .posts }}{{ $placed = $placed | append . }}{{ end -}}
   {{- end -}}
 {{- end -}}
+{{- /* 올린 차례를 알아야 새 글을 가릴 수 있다. 날짜만 적으면 그날 0시로 읽히므로, 같은 날의 두 번째 글부터는 시각이 있어야 한다. */ -}}
+{{- $at := dict -}}
+{{- range $p := . -}}
+  {{- $when := .Date.Format "2006-01-02 15:04:05" -}}
+  {{- with index $at $when }}{{ errorf "두 글의 date가 같아서 어느 글이 나중인지 알 수 없습니다. 2027-01-10T18:30:00+09:00처럼 올리는 시각까지 적으세요: %s, %s" . $p.File.ContentBaseName }}{{ end -}}
+  {{- $at = merge $at (dict $when .File.ContentBaseName) -}}
+{{- end -}}
 {{- range $slugs }}{{ if not (in $placed .) }}{{ errorf "지도에 없는 글입니다. data/map.toml에 넣으세요: %s" . }}{{ end }}{{ end -}}
 {{- range $placed }}{{ if not (in $slugs .) }}{{ errorf "지도에만 있고 글이 없습니다: %s" . }}{{ end }}{{ end -}}
 {{- if ne (len $placed) (len (uniq $placed)) }}{{ errorf "data/map.toml: 두 곳에 놓인 글이 있습니다. 자리는 하나만 줍니다." }}{{ end -}}
