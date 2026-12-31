@@ -14,7 +14,7 @@
     <p class="s">{{ . }}</p>
     {{- end }}
     <p class="m">
-      {{- with partial "place.html" . }}<a href="{{ site.Home.RelPermalink }}#{{ (or .branch .field).id }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
+      {{- with partial "place.html" . }}<a href="{{ printf "topics/%s/" (or .branch .field).id | relURL }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
     </p>
   </header>
@@ -41,7 +41,7 @@
   <section class="also">
     <h2 class="small">다른 분야로 이어지는 곳</h2>
     {{- range . }}
-    <p><a href="{{ site.Home.RelPermalink }}#{{ .id }}">{{ .name }}</a>: {{ .why }}</p>
+    <p><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a>: {{ .why }}</p>
     {{- end }}
   </section>
   {{- end }}

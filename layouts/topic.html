@@ -1,0 +1,33 @@
+{{- /* 갈래 하나의 글 목록, 또는 분야 하나의 갈래와 글 목록. 새 글이 위에 온다. */ -}}
+{{ define "main" }}
+{{- $f := index (where hugo.Data.map.fields "id" .Params.field) 0 }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $list := slice }}
+{{- with .Params.branch }}
+  {{- $list = where $f.branches "id" . }}
+{{- else }}
+  {{- $list = $f.branches | default slice }}
+  {{- with $f.posts }}{{ $list = $list | append (dict "posts" .) }}{{ end }}
+{{- end }}
+<div class="text body topic">
+  {{- if .Params.branch }}
+  <p class="up"><a href="{{ printf "topics/%s/" $f.id | relURL }}">{{ $f.name }}</a></p>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+  {{- if .Params.branch }}<p>{{ (index $list 0).learned }}</p>{{ end }}
+</div>
+{{- $one := .Params.branch }}
+{{- range $list }}
+{{- $slugs := .posts }}
+<section class="text year"{{ if not .id }} id="rest"{{ end }}>
+  {{- if not $one }}
+  {{- if .id }}<h2><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a></h2>{{ else if $f.branches }}<h2>그 밖의 글</h2>{{ end }}
+  {{- end }}
+  <ul>
+  {{- range $posts.ByDate.Reverse }}{{ if in $slugs .File.ContentBaseName }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time></li>
+  {{- end }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

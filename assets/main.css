@@ -20,26 +20,63 @@ h1{font-weight:900;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:0 0 .5em}
 .text{max-width:700px;margin:0 auto;padding:0 20px}
 .m{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--soft);font-size:.95rem;margin:0}
 
-/* 첫 화면: 글마다 선 한 가닥. 스크립트가 없으면 목록(.plain)이 그대로 보인다 */
+/* 첫 화면. 스크립트가 없으면 목록(.plain)이 그대로 보인다 */
 .home{min-height:100vh;display:flex;flex-direction:column}
 .home main{flex:1;position:relative;display:flex;flex-direction:column}.home footer{margin:0;padding-block:10px 14px}
 .plain{padding:20px clamp(20px,4vw,56px)}.plain ul{list-style:none;padding-left:1.2em}.drawn .plain{display:none}
 #play[hidden]{display:none}
-#lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
-#lines path{fill:none;transition:opacity .25s}
-#map>*{position:absolute;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .4s;white-space:nowrap}
-#map button{background:none;border:0;padding:0 2px;cursor:pointer;text-align:left}
-#map .f{font:900 1.35rem/1.3 "Noto Serif KR",AppleMyungjo,serif;min-height:32px}
-#map .b{min-height:28px;font-weight:600;color:var(--soft);font-size:.95rem;line-height:1.3}
-#map a{text-wrap:balance;text-decoration:none;line-height:1.35;font-weight:500}
-#map a:hover,#map a.new{font-weight:700}#map a:hover{text-decoration:underline;text-underline-offset:.2em}
-#map .big{font:900 clamp(2.1rem,5.2vw,5.4rem)/1.15 "Noto Serif KR",AppleMyungjo,serif;letter-spacing:-.03em;white-space:normal}
-.dim{opacity:.2!important}
+/* 첫 화면의 지도: 이름 밑에서 줄기 하나가 내려오고, 갈래가 옆으로 나온다. 새 글로 이어지는 가지만 진하다 */
+:root{--twig:#ecc3b3}
+@media(prefers-color-scheme:dark){:root{--twig:#6e4233}}
+#map{--t:9px;--in:34px;padding:0 clamp(20px,4vw,56px) 44px;position:relative}
+#map::before{content:"";position:absolute;left:clamp(20px,4vw,56px);top:-10px;bottom:44px;width:var(--t);border-radius:0 0 9px 9px;background:var(--twig)}
+.home main ul{list-style:none;margin:0;padding:0}#map h2,#map h3,#map p{margin:0}
+#map h2{font:900 1.5rem/1.3 "Noto Serif KR",AppleMyungjo,serif}
+#map h3{font:700 1.08rem/1.35 "Pretendard Variable",Pretendard,sans-serif}
+#map small{font:500 .86rem/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--soft);margin-left:4px;white-space:nowrap}
+#map .head p{color:var(--soft);font-size:.95rem;line-height:1.5;text-wrap:pretty}
+#map a{display:block;text-decoration:none;line-height:1.4;font-weight:500;padding:6px 0}#map h3 a{font-weight:700;padding:0}
+#map a:hover{text-decoration:underline}#map .new>a{font-weight:700}
+#map button{display:block;width:100%;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;min-height:44px;line-height:44px}
+#map button::after{content:"";display:inline-block;width:.34em;height:.34em;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 .24em .5em}
+#map button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:.06em}
+#map section{position:relative;padding:26px 0 0 var(--in)}
+#map .b{position:relative}#map section,#map .b{scroll-margin-top:20px}
+/* 줄기에서 갈래로 가는 가지 */
+#map .b::before,#map .shut::before{content:"";position:absolute;left:calc(var(--t) - var(--in));width:19px;top:calc(var(--mid) - var(--w)/2);height:var(--w);background:var(--twig)}
+#map .b{--mid:28px;padding:16px 0 18px}#map .alone{--mid:20px;padding:4px 0}
+#map .shut::before{left:var(--t);--mid:22px}
+#map .now::before{background:var(--mark)}
+/* 갈래에서 글로 가는 잔가지 */
+#map .posts li{position:relative;padding-left:22px}
+#map .posts li::before{content:"";position:absolute;left:0;top:0;width:13px;height:20px;border:solid var(--twig);border-width:0 0 3px 3px;border-radius:0 0 0 9px}
+#map .posts li:not(:last-child)::after{content:"";position:absolute;left:0;top:8px;bottom:-8px;width:3px;background:var(--twig)}
+#map .posts .new::before{border-color:var(--mark);z-index:1}
+.few .posts{margin-top:8px}
+/* 글이 많아지면 갈래 한 줄에 이름과 글 수만 남긴다 */
+#map.many .b{--mid:19px;padding:0}#map.many .fields section{padding-top:14px}#map.many .fields .shut{padding-top:0}#map.many .recent{padding-top:20px}
+.many .fields a{font-size:1.06rem}
+@media(min-width:900px){
+ #map{--in:64px}
+ #map .b::before,#map .shut::before{width:44px}
+ #map section{padding-top:30px}
+ #map a{font-size:1.1rem}#map h3 a{font-size:1em}
+ .few .b:not(.alone){display:flex}.few .head{flex:none;width:340px}
+ .few .posts{flex:1;margin:-3px 0 0 76px}
+ .few .b:not(.alone)::after{content:"";position:absolute;left:352px;width:65px;top:calc(var(--mid) - var(--w)/2);height:var(--w);background:var(--twig)}
+ .few .now:not(.alone)::after{background:var(--mark)}
+ #map .posts li{padding-left:26px}#map .posts li::before{width:18px}
+ #map.few .posts li:first-child::before{height:3px;top:17px;border-width:3px 0 0;border-radius:0}
+ #map.few .posts li:first-child:not(:last-child)::after{top:17px}
+ /* 넓은 화면에서는 지도를 왼쪽에, 최근 글을 오른쪽에 둔다 */
+ #map.many{display:flex;flex-direction:row-reverse}
+ #map.many .fields{flex:0 0 480px}#map.many .recent{flex:1;padding:26px 0 0}#map.many .fields section:first-child{padding-top:26px}#map.many .fields .shut:first-child{padding-top:20px}
+ #map.many .fields .shut:first-child::before{--mid:42px}
+}
 #play{margin-top:auto;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px clamp(20px,4vw,56px);z-index:6}
 #play[hidden]{display:none}#play button{border:2px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer;white-space:nowrap}
 #play input{flex:1 1 160px;accent-color:var(--mark);height:44px}#log{flex:1 1 300px;font-size:.95rem;margin:0}
 @media(max-width:700px){#play input{flex:1 1 90px}#log{flex:1 1 100%;font-size:.88rem;line-height:1.5}}
-@media(prefers-reduced-motion:reduce){#map>*{transition:none}}
 .small{font-family:inherit;font-size:.95rem;font-weight:600;color:var(--soft);margin:0 0 6px}
 .title{font-family:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif;font-weight:900;font-size:1.5rem;line-height:1.4;text-wrap:balance}
 .title a{text-decoration:none}
@@ -49,6 +86,7 @@ h1{font-weight:900;font-size:clamp(1.9rem,5.4vw,2.7rem);margin:0 0 .5em}
 .year li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;line-height:1.6}
 .year li a{text-decoration:none;font-size:1.06rem}
 .year time{flex:none;white-space:nowrap;color:var(--soft);font-size:.92rem}
+.topic{padding-top:24px}.topic .up{margin:0 0 4px;color:var(--soft);font-size:.95rem}.topic .up a,.year h2 a{text-decoration:none}
 .record dt{color:var(--soft);font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
 .record dd{margin:4px 0 22px}
 .body .record p{margin:0 0 .3em}

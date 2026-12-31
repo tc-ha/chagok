@@ -5,6 +5,7 @@
 {{- range $f := $map.fields -}}
   {{- $ids = $ids | append $f.id }}{{ $fields = $fields | append $f.id -}}
   {{- range $f.posts }}{{ $placed = $placed | append . }}{{ end -}}
+  {{- if gt (len ($f.branches | default slice)) 7 }}{{ errorf "data/map.toml: 분야 하나에 갈래는 일곱 개까지입니다. 비슷한 갈래를 합치거나 분야를 나누세요: %s" $f.name }}{{ end -}}
   {{- range $f.branches -}}
     {{- $ids = $ids | append .id -}}
     {{- if not .learned }}{{ errorf "data/map.toml: 갈래에 알게 된 것(learned)이 없습니다: %s" .name }}{{ end -}}

@@ -1,0 +1,8 @@
+{{- /* 분야와 갈래마다 글 목록 화면을 하나씩 만든다. 자료는 data/map.toml이고 모양은 layouts/topic.html에 있다. */ -}}
+{{- $never := dict "list" "never" "render" "always" "publishResources" true -}}
+{{- range $f := hugo.Data.map.fields -}}
+  {{- $.AddPage (dict "path" $f.id "title" $f.name "layout" "topic" "build" $never "params" (dict "field" $f.id)) -}}
+  {{- range $f.branches -}}
+    {{- $.AddPage (dict "path" .id "title" .name "layout" "topic" "build" $never "params" (dict "field" $f.id "branch" .id "summary" .learned)) -}}
+  {{- end -}}
+{{- end -}}
