@@ -4,13 +4,13 @@ date: 2026-12-25
 summary: "베네치아는 전쟁 비용을 시민에게 강제로 빌렸고, 원금을 다 갚는 대신 해마다 이자를 주면서 그 빚을 사고팔 수 있게 했다."
 photo:
   file: photo.jpg
-  alt: "하얀 돌다리가 넓은 물길을 가로지르고, 다리 위에는 사람들이, 아래에는 곤돌라와 배가 지나간다"
-  caption: "베네치아 대운하에 놓인 리알토 다리, 2022년 7월"
-  by: "Helena Jankovičová Kováčová"
-  source: "https://www.pexels.com/photo/gondolas-on-canal-in-venice-13644896/"
+  alt: "파란 하늘 아래 붉은 벽돌 탑 두 개가 물길 양쪽에 문기둥처럼 서 있고, 그 사이 나무다리 앞에 하얀 배 한 척이 떠 있다"
+  caption: "베네치아가 싸움배를 만들던 조선소 아르세날레의 물길 입구, 2025년 12월. 배를 만들 돈은 전쟁을 하기 전에 한꺼번에 있어야 했다"
+  by: "Janeth Portezo Družinec"
+  source: "https://www.pexels.com/photo/venetian-arsenal-towers-with-canal-view-35198646/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 70%"
+  focus: "50% 30%"
 sections:  # 옆 칸 차례에 쓸 짧은 이름. 본문의 ## 소제목과 순서와 수가 같아야 한다
   - 함대의 실패
   - 빌린 이유

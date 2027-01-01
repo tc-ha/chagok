@@ -4,13 +4,13 @@ date: 2026-12-30
 summary: "컴퓨터 세 대가 다수결을 하면 될 것 같다. 그런데 고장 난 한 대가 두 대에게 서로 다른 말을 하면, 멀쩡한 두 대가 갈라진다. 세 대로는 어떤 규칙을 써도 막을 수 없고, 네 대부터 막을 수 있다."
 photo:
   file: photo.jpg
-  alt: "창밖으로 구름이 보이는 조종석. 계기판에 여러 화면과 단추가 좌우로 똑같이 늘어서 있다"
-  caption: "여객기 조종석. 왼쪽 자리와 오른쪽 자리 앞에 같은 화면이 두 개씩 있다"
-  by: "Şahin Sezer Dinçer"
-  source: "https://www.pexels.com/photo/photo-of-cockpit-3942318/"
+  alt: "돌로 쌓은 시계탑을 모서리 쪽에서 올려다본 모습. 왼쪽 면의 시계는 5시 8분쯤, 오른쪽 면의 시계는 2시를 가리킨다"
+  caption: "아일랜드 코크에 있는 성 앤 교회의 시계탑, 2018년 4월. 어느 쪽에서 보느냐에 따라 시각이 달라서 \"네 얼굴의 거짓말쟁이\"라고 불린다"
+  by: "Egor Kunovsky"
+  source: "https://www.pexels.com/photo/shandon-bells-tower-at-st-anne-s-church-in-cork-ireland-10868960/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 55%"
+  focus: "50% 46%"
 sections:
   - 두 대의 문제
   - 세 대의 다수결

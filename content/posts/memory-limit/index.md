@@ -4,13 +4,13 @@ date: 2026-12-31T18:49:39+09:00
 summary: "쿠버네티스는 한도를 전달할 뿐이고, 프로세스를 죽이는 것은 리눅스 커널이다. 커널은 넘는 순간 바로 죽이지 않는다. 되찾을 수 있는 메모리를 먼저 되찾고, 더 되찾을 것이 없을 때 죽인다."
 photo:
   file: photo.jpg
-  alt: "회색 상자 안에 하얀 차단기 열여덟 개가 한 줄로 늘어서 있고, 차단기마다 빨강, 노랑, 파랑 전선이 하나씩 아래로 이어져 있다"
-  caption: "정해진 전류를 넘으면 전기를 끊는 차단기들"
-  by: "ranjeet"
-  source: "https://www.pexels.com/photo/electrical-circuit-breaker-panel-with-color-coded-wiring-28950842/"
+  alt: "위에서 내려다본 짙은 초록색 호수에 둥근 구멍이 나 있고, 물이 테두리를 넘어 구멍 안으로 하얗게 쏟아진다. 왼쪽으로 굽은 도로가 지나간다"
+  caption: "한도를 넘은 물이 둥근 구멍으로 쏟아지는 미국 베리에사 호수, 2017년 4월. 커널도 한도에 닿으면 버려도 되는 메모리부터 덜어 낸다"
+  by: "Stephen Leonardi"
+  source: "https://www.pexels.com/photo/aerial-view-of-lake-berryessa-glory-hole-spillway-35926536/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 45%"
+  focus: "50% 30%"
 sections:
   - 누가 세나
   - 세는 순간

@@ -4,13 +4,13 @@ date: 2026-12-31T17:24:44+09:00
 summary: "사람들은 쓰는 것보다 훨씬 자주 읽는다. 그래서 트위터는 글이 올라올 때마다 글의 번호를 팔로워의 목록에 미리 넣어 두었다."
 photo:
   file: photo.jpg
-  alt: "어두운 곳에서 누군가 손에 든 휴대폰에 파란 바탕과 흰 새 그림이 떠 있다"
-  caption: "트위터의 옛 로고가 뜬 휴대폰, 2021년 5월"
-  by: "greenwish"
-  source: "https://www.pexels.com/photo/twitter-on-phone-screen-13240227/"
+  alt: "녹이 슨 하얀 우편함이 벽을 가득 채우고, 거의 모든 칸에 접은 신문이 꽂혀 있다"
+  caption: "우편함마다 신문이 꽂혀 있다, 2018년 1월. 트위터도 글이 올라올 때마다 팔로워 한 사람 한 사람의 목록에 미리 넣어 두었다"
+  by: "Jan van der Wolf"
+  source: "https://www.pexels.com/photo/a-wall-of-mailboxes-with-newsletters-inside-19107334/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 45%"
+  focus: "50% 50%"
 sections:
   - 열 때마다 모으기
   - 훨씬 잦은 읽기

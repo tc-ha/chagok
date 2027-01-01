@@ -4,13 +4,13 @@ date: 2026-12-31T18:49:24+09:00
 summary: "원인을 찾는 데 몇 분이 걸릴지는 아무도 모르지만, 되돌리는 데 걸리는 시간은 안다. 되돌려도 안전하기만 하면 원인을 모르는 채로 피해부터 멈출 수 있다. 다만 되돌려도 낫지 않는 장애와 되돌리면 더 나빠지는 변경이 있다."
 photo:
   file: photo.jpg
-  alt: "나무 벽에 달린 하얀 상자에서 빨간 손잡이가 내려와 있고, 상자에는 여러 나라 말로 비상 제동이라고 적힌 빨간 판이 붙어 있다"
-  caption: "기차의 비상 제동 손잡이, 2025년 6월. 위험할 때만 당기라고 네 나라 말로 적혀 있다"
-  by: "Niklas Jeromin"
-  source: "https://www.pexels.com/photo/vintage-train-emergency-brake-handle-32690645/"
+  alt: "검은 연기가 하늘을 뒤덮은 가운데, 소방 사다리 끝에 탄 소방관이 아래로 물줄기를 쏘고 있다"
+  caption: "검은 연기 앞에서 소방관이 물을 뿌린다, 2019년 9월. 불이 나면 먼저 끄고, 왜 났는지는 그다음에 찾는다"
+  by: "Onur Uslu"
+  source: "https://www.pexels.com/photo/firefighters-in-a-firefighters-elevator-14533052/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 56%"
+  focus: "50% 45%"
 sections:
   - 쌓이는 피해
   - 원인을 몰라도

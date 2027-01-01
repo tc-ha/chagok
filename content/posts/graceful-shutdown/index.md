@@ -4,13 +4,13 @@ date: 2026-12-31T18:48:51+09:00
 summary: "먼저 요청을 보내는 쪽이 이 서버를 목록에서 뺄 때까지 몇 초를 더 받는다. 그다음 새 연결을 막고, 받은 요청을 끝내고, 뒤에서 도는 일을 멈추고, 파일과 연결을 닫는다. 앞의 몇 초를 빼먹으면 나머지를 다 지켜도 요청을 놓친다."
 photo:
   file: photo.jpg
-  alt: "벽돌 벽과 긴 바 앞에 나무 탁자가 있고, 그 위에 갈색과 초록색 나무 의자들이 거꾸로 올려져 있다"
-  caption: "벽돌 벽이 있는 바에서 탁자 위에 올려 둔 의자들, 2020년 11월"
-  by: "Pavel Danilyuk"
-  source: "https://www.pexels.com/photo/brown-wooden-chairs-on-table-5858027/"
+  alt: "어두운 거리에 셔터를 내린 가게가 있고, 그 옆의 열린 문 안쪽에서 노란 불빛이 새어 나온다"
+  caption: "셔터를 내린 가게 옆, 열린 문 안쪽에는 아직 불이 켜져 있다, 2022년 5월. 서버도 새 연결을 막은 뒤에 안에 남은 일을 끝내고 꺼진다"
+  by: "Mathias Reding"
+  source: "https://www.pexels.com/photo/a-closed-storefront-of-a-cafe-12040643/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 40%"
+  focus: "40% 55%"
 sections:
   - 두 가지 신호
   - 새 연결 막기

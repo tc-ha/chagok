@@ -4,13 +4,13 @@ date: 2026-12-29
 summary: "쓰지 않는 휴대폰이 어느 기지국 옆에 있는지 통신망은 모른다. 휴대폰은 넓은 구역을 벗어날 때만 알리고, 전화가 오면 통신망이 그 구역의 기지국 모두에서 부른다."
 photo:
   file: photo.jpg
-  alt: "파란 하늘 아래 기둥 꼭대기에 길쭉한 흰 안테나가 빙 둘러 달려 있고, 새 몇 마리가 앉아 있다"
-  caption: "휴대폰 기지국의 안테나, 2026년 2월"
-  by: "Edvin Gál"
-  source: "https://www.pexels.com/photo/cell-tower-against-clear-blue-sky-36178997/"
+  alt: "빽빽이 모여 선 임금펭귄들 한가운데에서 한 마리가 부리를 하늘로 들고 있다"
+  caption: "임금펭귄 무리, 2024년 1월. 둥지가 없어 자리가 조금씩 바뀌므로, 바다에서 돌아온 새는 소리를 내어 짝을 찾는다"
+  by: "Nico Marín"
+  source: "https://www.pexels.com/photo/colony-of-penguins-26045363/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 18%"
+  focus: "50% 32%"
 sections:
   - 번호와 장소
   - 도시 전체

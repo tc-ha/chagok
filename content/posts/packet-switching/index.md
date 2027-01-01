@@ -4,13 +4,13 @@ date: 2026-12-28
 summary: "컴퓨터는 통신선을 잠깐씩만 쓴다. 그래서 선 하나를 여럿이 번갈아 쓰게 했고, 긴 데이터가 차례를 오래 차지하지 못하도록 잘게 쪼갰다."
 photo:
   file: photo.jpg
-  alt: "파란 랜선 여러 가닥이 회색 장치 앞면의 구멍에 나란히 꽂혀 있고, 구멍마다 작은 불이 켜져 있다"
-  caption: "네트워크 스위치에 꽂힌 랜선들. 여러 컴퓨터가 보낸 패킷이 이런 장치를 거쳐 간다"
-  by: "Brett Sayles"
-  source: "https://www.pexels.com/photo/cables-connected-to-ethernet-ports-2881232/"
+  alt: "기차의 긴 옆면이 길을 가로막고 있고, 그 앞에 헬멧을 쓴 사람들이 오토바이에 탄 채 늘어서 있다"
+  caption: "기차가 건널목을 다 지나갈 때까지 오토바이들이 기다린다, 2024년 10월. 긴 데이터를 통째로 보내면 뒤에 온 짧은 데이터도 이렇게 기다린다"
+  by: "Mytho Digital"
+  source: "https://www.pexels.com/photo/motorcyclists-waiting-at-railway-crossing-39677804/"
   license: "Pexels 사용 조건"
   license_url: "https://www.pexels.com/license/"
-  focus: "50% 55%"
+  focus: "50% 34%"
 sections:
   - 자리를 잡는 전화
   - 비어 있는 자리
