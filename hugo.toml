@@ -5,6 +5,8 @@ locale = 'ko-KR'
 defaultContentLanguage = 'ko'
 hasCJKLanguage = true
 timeZone = 'Asia/Seoul'
+# 한국어 주소에는 /ko/가 없으므로 /ko/에서 넘겨 주는 화면도 만들지 않는다.
+disableDefaultLanguageRedirect = true
 # 글의 분류는 data/map.toml의 지도가 맡는다.
 disableKinds = ['taxonomy', 'term']
 
@@ -45,3 +47,26 @@ disableKinds = ['taxonomy', 'term']
 [outputs]
   home = ['html', 'rss']
   section = ['html']
+
+# 한국어가 기본이고 주소도 그대로다. 영어판은 /en/ 아래에 나온다. 화면의 문구는 i18n 폴더와 assets의 두 스크립트 맨 위에 있다.
+[languages.ko]
+  locale = 'ko-KR'
+  weight = 1
+[languages.en]
+  locale = 'en-US'
+  weight = 2
+  hasCJKLanguage = false
+  [languages.en.params]
+    description = 'Things I have learned, written up one at a time and placed on a map.'
+  [[languages.en.menus.main]]
+    name = 'Map'
+    pageRef = '/'
+    weight = 1
+  [[languages.en.menus.main]]
+    name = 'Changes'
+    pageRef = '/record'
+    weight = 2
+  [[languages.en.menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 3

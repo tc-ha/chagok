@@ -1,12 +1,12 @@
 {{- /* 첫 화면의 지도. 목록을 먼저 적고, assets/map.js가 같은 자료로 지도를 그린다. 스크립트가 없으면 목록이 보인다. */ -}}
 {{- partial "check.html" . -}}
-{{- $pages := dict }}{{ range . }}{{ $pages = merge $pages (dict .File.ContentBaseName .) }}{{ end -}}
+{{- $map := partial "mapdata.html" hugo.Data.map }}{{ $pages := dict }}{{ range . }}{{ $pages = merge $pages (dict .File.ContentBaseName .) }}{{ end -}}
 <ul class="plain">
-{{- range hugo.Data.map.fields }}
-  <li id="{{ .id }}"><h2><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a></h2>
+{{- range $map.fields }}
+  <li id="{{ .id }}"><h2><a href="{{ printf "topics/%s/" .id | relLangURL }}">{{ .name }}</a></h2>
     <ul>
     {{- range .branches }}
-      <li id="{{ .id }}"><a href="{{ printf "topics/%s/" .id | relURL }}"><strong>{{ .name }}</strong></a>: {{ .learned }}
+      <li id="{{ .id }}"><a href="{{ printf "topics/%s/" .id | relLangURL }}"><strong>{{ .name }}</strong></a>: {{ .learned }}
         <ul>{{ range .posts }}{{ with index $pages . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>
       </li>
     {{- end }}
@@ -23,7 +23,7 @@
 {{- range $i, $p := .ByDate }}
   {{- $posts = $posts | append (dict "i" $i "slug" $p.File.ContentBaseName "title" $p.Title "url" $p.RelPermalink "date" ($p.Date.Format "2006-01-02")) }}
 {{- end }}
-{{- $maps := slice }}{{ range $day, $m := (hugo.Data.past | default dict) }}{{ $maps = $maps | append (dict "until" $day "fields" $m.fields) }}{{ end }}
-{{- $maps = $maps | append (dict "fields" hugo.Data.map.fields) }}
-{{- $log := slice }}{{ range hugo.Data.map.log }}{{ $log = $log | append (dict "date" ((time .date).Format "2006-01-02") "change" .change) }}{{ end }}
+{{- $maps := slice }}{{ range $day, $m := (hugo.Data.past | default dict) }}{{ $maps = $maps | append (dict "until" $day "fields" (partial "mapdata.html" $m).fields) }}{{ end }}
+{{- $maps = $maps | append (dict "fields" $map.fields) }}
+{{- $log := slice }}{{ range $map.log }}{{ $log = $log | append (dict "date" ((time .date).Format "2006-01-02") "change" .change) }}{{ end }}
 <script type="application/json" id="map-data">{{ dict "posts" $posts "maps" $maps "log" $log | jsonify | safeJS }}</script>

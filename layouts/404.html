@@ -1,6 +1,10 @@
 {{ define "main" }}
 <div class="text body">
-  <h1>없는 페이지입니다</h1>
-  <p>주소가 바뀌었거나 잘못 적혔습니다. <a href="{{ site.Home.RelPermalink }}">지도</a>에서 찾아보세요.</p>
+  <h1>{{ T "missing_title" }}</h1>
+  <p>{{ T "missing_before" }}<a href="{{ site.Home.RelPermalink }}">{{ T "missing_map" }}</a>{{ T "missing_after" }}</p>
 </div>
+{{- /* GitHub Pages는 어느 주소에서든 맨 위의 404.html만 보여 준다. 영어판 주소였으면 영어 화면으로 보낸다. */}}
+{{- if ne site.Language.Name "en" }}
+<script>if (location.pathname.startsWith('/en/')) location.replace('/en/404.html')</script>
+{{- end }}
 {{ end }}

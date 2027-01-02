@@ -6,7 +6,7 @@
   {{- with $photo }}
   <figure class="photo"><img src="{{ .src }}" srcset="{{ .srcset }}" sizes="(min-width:1180px) 1180px, 100vw" width="{{ .w }}" height="{{ .h }}" alt="{{ .alt }}" style="object-position:{{ .focus }}" fetchpriority="high" aria-describedby="credit"></figure>
   {{- end }}
-  <button class="where" type="button" data-min="{{ .ReadingTime }}" aria-expanded="false" aria-label="차례 펼치기"><b></b><span></span><i></i></button>
+  <button class="where" type="button" data-min="{{ .ReadingTime }}" aria-expanded="false" aria-label="{{ T "open_toc" }}"><b></b><span></span><i></i></button>
   <div class="post">
   <header>
     <h1>{{ .Title }}</h1>
@@ -14,16 +14,16 @@
     <p class="s">{{ . }}</p>
     {{- end }}
     <p class="m">
-      {{- with partial "place.html" . }}<a href="{{ printf "topics/%s/" (or .branch .field).id | relURL }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time><span>읽는 데 {{ .ReadingTime }}분</span>
+      {{- with partial "place.html" . }}<a href="{{ printf "topics/%s/" (or .branch .field).id | relLangURL }}">{{ .field.name }}{{ with .branch }}, {{ .name }}{{ end }}</a>{{ end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (T "date") }}</time><span>{{ T "minutes" .ReadingTime }}</span>
     </p>
   </header>
   {{- with $photo }}
-  <p class="credit" id="credit">{{ .caption }}. <a href="{{ .source }}">사진 {{ .by }}</a>, {{ with .license_url }}<a href="{{ . }}">{{ $photo.license }}</a>, 화면에 맞게 자름{{ else }}{{ $photo.license }}{{ end }}</p>
+  <p class="credit" id="credit">{{ .caption }}. <a href="{{ .source }}">{{ T "photo_by" .by }}</a>, {{ with .license_url }}<a href="{{ . }}">{{ $photo.license }}</a>, {{ T "cropped" }}{{ else }}{{ $photo.license }}{{ end }}</p>
   {{- end }}
-  <nav class="toc" aria-label="차례">
+  <nav class="toc" aria-label="{{ T "toc" }}">
     <ol>
-      <li><a href="#start"><span>시작하며</span></a></li>
+      <li><a href="#start"><span>{{ T "start" }}</span></a></li>
       {{- range $t.heads }}
       <li><a href="#{{ .id | safeURL }}"><span>{{ .short }}</span></a></li>
       {{- end }}
@@ -36,27 +36,27 @@
   {{- end }}
   {{ $t.foot | safeHTML }}
   </div>
-  <aside class="side" aria-label="각주"></aside>
+  <aside class="side" aria-label="{{ T "notes" }}"></aside>
   {{- with (partial "place.html" .).links }}
   <section class="also">
-    <h2 class="small">다른 분야로 이어지는 곳</h2>
+    <h2 class="small">{{ T "also" }}</h2>
     {{- range . }}
-    <p><a href="{{ printf "topics/%s/" .id | relURL }}">{{ .name }}</a>: {{ .why }}</p>
+    <p><a href="{{ printf "topics/%s/" .id | relLangURL }}">{{ .name }}</a>: {{ .why }}</p>
     {{- end }}
   </section>
   {{- end }}
   {{- if or .NextInSection .PrevInSection }}
-  <nav class="near" aria-label="앞뒤 글">
+  <nav class="near" aria-label="{{ T "near" }}">
   {{- with .NextInSection }}
-    <p><span>다음 글</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    <p><span>{{ T "next" }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
   {{- end }}
   {{- with .PrevInSection }}
-    <p><span>이전 글</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    <p><span>{{ T "prev" }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
   {{- end }}
   </nav>
   {{- end }}
   </div>
-  <div class="pens" role="group" aria-label="읽는 방식"><button type="button" data-v="all" aria-pressed="true">다 읽기 {{ .ReadingTime }}분</button><button type="button" data-v="short" aria-pressed="false">형광펜만 {{ math.Ceil (div (float $t.marked) 500) }}분</button></div>
+  <div class="pens" role="group" aria-label="{{ T "pens" }}"><button type="button" data-v="all" aria-pressed="true">{{ T "read_all" .ReadingTime }}</button><button type="button" data-v="short" aria-pressed="false">{{ T "read_marks" (math.Ceil (div (float $t.marked) (cond (eq site.Language.Name "en") 212 500))) }}</button></div>
   <script type="application/json" id="terms">{{ .Params.terms | default dict | jsonify | safeJS }}</script>
 {{- else }}
   <div class="text body">

@@ -25,11 +25,13 @@
 [[fields]]
 id = "money"
 name = "경제"
+name_en = "Economics"
 posts = ["government-bond"]
 
 [[fields]]
 id = "tech"
 name = "기술"
+name_en = "Technology"
 posts = ["packet-switching", "paging", "voting-computers", "twitter-timeline", "graceful-shutdown", "rollback-first", "memory-limit"]
 
 [[log]]

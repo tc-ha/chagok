@@ -1,5 +1,5 @@
 {{- /* 글과 지도가 어긋나 있으면 만들기를 멈추고 이유를 알려 준다. */ -}}
-{{- $map := hugo.Data.map -}}
+{{- $map := hugo.Data.map }}{{ $v := cond (eq site.Language.Name "en") "영어판" "한국어판" -}}
 {{- $slugs := slice }}{{ range . }}{{ $slugs = $slugs | append .File.ContentBaseName }}{{ end -}}
 {{- $placed := slice }}{{ $ids := slice }}{{ $fields := slice -}}
 {{- range $f := $map.fields -}}
@@ -17,14 +17,30 @@
 {{- $at := dict -}}
 {{- range $p := . -}}
   {{- $when := .Date.Format "2006-01-02 15:04:05" -}}
-  {{- with index $at $when }}{{ errorf "두 글의 date가 같아서 어느 글이 나중인지 알 수 없습니다. 2027-01-10T18:30:00+09:00처럼 올리는 시각까지 적으세요: %s, %s" . $p.File.ContentBaseName }}{{ end -}}
+  {{- with index $at $when }}{{ errorf "%s: 두 글의 date가 같아서 어느 글이 나중인지 알 수 없습니다. 2027-01-10T18:30:00+09:00처럼 올리는 시각까지 적으세요: %s, %s" $v . $p.File.ContentBaseName }}{{ end -}}
   {{- $at = merge $at (dict $when .File.ContentBaseName) -}}
 {{- end -}}
-{{- range $slugs }}{{ if not (in $placed .) }}{{ errorf "지도에 없는 글입니다. data/map.toml에 넣으세요: %s" . }}{{ end }}{{ end -}}
-{{- range $placed }}{{ if not (in $slugs .) }}{{ errorf "지도에만 있고 글이 없습니다: %s" . }}{{ end }}{{ end -}}
+{{- range $slugs }}{{ if not (in $placed .) }}{{ errorf "%s: 지도에 없는 글입니다. data/map.toml에 넣으세요: %s" $v . }}{{ end }}{{ end -}}
+{{- range $placed }}{{ if not (in $slugs .) }}{{ errorf "%s: 지도에만 있고 글이 없습니다: %s" $v . }}{{ end }}{{ end -}}
 {{- if ne (len $placed) (len (uniq $placed)) }}{{ errorf "data/map.toml: 두 곳에 놓인 글이 있습니다. 자리는 하나만 줍니다." }}{{ end -}}
 {{- if ne (len $ids) (len (uniq $ids)) }}{{ errorf "data/map.toml: 같은 id가 두 번 나옵니다." }}{{ end -}}
 {{- range $map.links -}}
   {{- if not (in $placed .post) }}{{ errorf "data/map.toml: links에 적힌 글이 지도에 없습니다: %s" .post }}{{ end -}}
   {{- if not (in $fields .to) }}{{ errorf "data/map.toml: links에 적힌 분야가 없습니다: %s" .to }}{{ end -}}
 {{- end -}}
+{{- /* 한국어판과 영어판은 저마다 지도와 맞춰 보고, 두 판이 서로 짝이 맞는지도 본다. */ -}}
+{{- range $p := . -}}
+  {{- with index .Translations 0 -}}
+    {{- if ne .Date.Unix $p.Date.Unix }}{{ errorf "한국어 글과 영어 글의 date가 다릅니다: %s" $p.File.ContentBaseName }}{{ end -}}
+  {{- else }}{{ errorf "%s에만 있는 글입니다. 글 폴더에 index.md와 index.en.md를 함께 넣으세요: %s" $v .File.ContentBaseName }}{{ end -}}
+{{- end -}}
+{{- define "_partials/check-en.html" -}}
+  {{- $where := .where }}{{ $item := .item -}}
+  {{- range .keys }}{{ if and (index $item .) (not (index $item (print . "_en"))) }}{{ errorf "%s: 영어로 적은 %s_en이 없습니다: %s" $where . (index $item .) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $maps := dict "data/map.toml" $map }}{{ range $day, $m := (hugo.Data.past | default dict) }}{{ $maps = merge $maps (dict (printf "data/past/%s.toml" $day) $m) }}{{ end -}}
+{{- range $where, $m := $maps -}}
+  {{- range $m.fields }}{{ partial "check-en.html" (dict "where" $where "item" . "keys" (slice "name")) }}{{ range .branches }}{{ partial "check-en.html" (dict "where" $where "item" . "keys" (slice "name" "learned")) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range $map.links }}{{ partial "check-en.html" (dict "where" "data/map.toml" "item" . "keys" (slice "why")) }}{{ end -}}
+{{- range $map.log }}{{ partial "check-en.html" (dict "where" "data/map.toml" "item" . "keys" (slice "change" "why")) }}{{ end -}}

@@ -2,9 +2,9 @@
 {{- $posts := where site.RegularPages "Section" "posts" }}
 {{- with $posts }}
 {{ partial "map.html" . }}
-<div id="play" hidden><button id="run" type="button">처음부터 쌓아 보기</button><input id="step" type="range" min="1" aria-label="글이 몇 편일 때를 볼지"><p id="log" aria-live="polite"></p></div>
+<div id="play" hidden><button id="run" type="button">{{ T "play" }}</button><input id="step" type="range" min="1" aria-label="{{ T "step" }}"><p id="log" aria-live="polite"></p></div>
 {{- else }}
-<div class="text"><p>첫 글을 쓰고 있습니다. 완성되면 지도의 첫 가지가 됩니다.</p></div>
+<div class="text"><p>{{ T "first" }}</p></div>
 {{- end }}
 {{ end }}
 {{ define "script" }}{{ if where site.RegularPages "Section" "posts" }}{{ with resources.Get "map.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}{{ end }}

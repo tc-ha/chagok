@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="{{ site.Language.Name }}">
 <head>
 {{ partial "head.html" . }}
 </head>
@@ -10,7 +10,7 @@
   {{- else }}
   <a class="name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   {{- end }}
-  <nav aria-label="메뉴">
+  <nav aria-label="{{ T "menu" }}">
   {{- $page := . }}
   {{- range site.Menus.main }}
     <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
@@ -23,7 +23,7 @@
 <footer>
   <p>© {{ now.Year }} {{ site.Params.author }}</p>
   {{- with site.Home.OutputFormats.Get "rss" }}
-  <p><a href="{{ .RelPermalink }}">RSS로 새 글 받기</a></p>
+  <p><a href="{{ .RelPermalink }}">{{ T "rss" }}</a></p>
   {{- end }}
 </footer>
 {{ block "script" . }}{{ end }}

@@ -1,0 +1,15 @@
+{{- /* data/map.toml이나 data/past의 지도 하나를 받아 지금 화면의 언어로 바꿔 돌려준다.
+       영어는 name_en처럼 _en이 붙은 값에 있다. 영어 화면에서는 그 값을 쓰고, 한국어 화면에서는 뺀다. */ -}}
+{{- $en := eq site.Language.Name "en" }}{{ $out := . -}}
+{{- if reflect.IsMap . -}}
+  {{- $out = dict -}}
+  {{- range $k, $v := . -}}
+    {{- if not (strings.HasSuffix $k "_en") -}}
+      {{- if $en }}{{ with index $ (print $k "_en") }}{{ $v = . }}{{ end }}{{ end -}}
+      {{- $out = merge $out (dict $k (partial "mapdata.html" $v)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if reflect.IsSlice . -}}
+  {{- $out = slice }}{{ range . }}{{ $out = $out | append (slice (partial "mapdata.html" .)) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

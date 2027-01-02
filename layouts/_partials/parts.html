@@ -1,5 +1,5 @@
 {{- /* 글을 소제목마다 나누고, 앞머리의 marks에 적힌 문장에 형광펜을 긋고, answers의 짧은 답을 소제목 밑에 넣는다.
-       돌려주는 것: secs(부분마다의 본문), heads(소제목의 주소, 이름, 짧은 이름), foot(각주), marked(형광펜 글자 수) */ -}}
+       돌려주는 것: secs(부분마다의 본문), heads(소제목의 주소, 이름, 짧은 이름), foot(각주), marked(형광펜 글자 수, 영어는 낱말 수) */ -}}
 {{- $p := . -}}
 {{- $split := split .Content `<div class="footnotes"` -}}
 {{- $foot := "" }}{{ if gt (len $split) 1 }}{{ $foot = printf `<div class="footnotes"%s` (index $split 1) }}{{ end -}}
@@ -11,7 +11,7 @@
 {{- $secs := slice }}{{ $heads := slice }}{{ $n := 0 -}}
 {{- range $i, $s := $raw -}}
   {{- with index $marks $i -}}
-    {{- $n = add $n (strings.RuneCount .) }}{{ $m := htmlEscape . -}}
+    {{- $n = add $n (cond (eq site.Language.Name "en") (strings.CountWords .) (strings.RuneCount .)) }}{{ $m := replace (replace (htmlEscape .) "&#39;" "'") "&#34;" "&quot;" -}}
     {{- if ne (strings.Count $m $s) 1 }}{{ errorf "%s: 형광펜 문장이 그 부분의 본문에 한 번 나와야 합니다: %s" $p.File.Path . }}{{ end -}}
     {{- $s = replace $s $m (printf "<mark>%s</mark>" $m) -}}
   {{- end -}}

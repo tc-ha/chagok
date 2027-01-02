@@ -1,4 +1,5 @@
 # 지식 지도의 구조. 글과 따로 두어서, 여기를 어떻게 바꿔도 글의 주소는 그대로다.
+# 이름과 문장마다 바로 아래에 영어판에 쓸 영어를 _en을 붙여 적는다(name_en, learned_en, why_en, change_en).
 # 고르는 방법은 AGENTS.md에 있다. 사이트를 만들 때 이 파일을 바로 읽으므로 따로 그릴 것은 없다.
 #
 # [[fields]]                     분야. 처음 놓은 순서를 바꾸지 않는다
@@ -25,41 +26,55 @@
 [[fields]]
 id = "money"
 name = "경제"
+name_en = "Economics"
 posts = ["government-bond"]
 
 [[fields]]
 id = "tech"
 name = "기술"
+name_en = "Technology"
 
 [[fields.branches]]
 id = "network"
 name = "통신망"
+name_en = "Networks"
 learned = "통신망은 미리 잡아 두지 않고, 필요할 때만 쓰고 필요할 때만 찾는다."
+learned_en = "A network does not reserve things in advance. It uses a line, or looks for a phone, only when it needs to."
 posts = ["packet-switching", "paging"]
 
 [[fields.branches]]
 id = "many-copies"
 name = "여러 벌 두기"
+name_en = "Keeping copies"
 learned = "같은 것을 여러 벌 두면 빨라지고 고장도 견디지만, 여러 벌을 서로 맞추는 일이 새로 생긴다."
+learned_en = "Keeping several copies of the same thing makes it faster and lets it survive failures, but creates the new job of keeping the copies in agreement."
 posts = ["voting-computers", "twitter-timeline"]
 
 [[fields.branches]]
 id = "running-servers"
 name = "서버 운영"
+name_en = "Running servers"
 learned = "서버에 문제가 생겼을 때 피해의 크기는 무엇을 먼저 하느냐에 달려 있다."
+learned_en = "When a server has a problem, how much damage it does depends on what you do first."
 posts = ["graceful-shutdown", "rollback-first", "memory-limit", "ai-root-cause", "ai-one-token-at-a-time"]
 
 [[log]]
 date = 2026-12-25
 change = "경제 분야로 지도를 시작했습니다."
+change_en = "Started the map with the field Economics."
 why = "첫 글이 나라가 돈을 빌리는 방법을 다룹니다. 글이 한 편뿐이라 갈래는 아직 만들지 않았습니다."
+why_en = "The first post is about how states borrow money. With only one post, there are no branches yet."
 
 [[log]]
 date = 2026-12-28
 change = "기술 분야를 만들었습니다."
+change_en = "Created the field Technology."
 why = "인터넷이 데이터를 쪼개 보내는 이유를 다룬 글은 답이 통신 기술에 있어서 경제에 넣을 수 없습니다. 글이 한 편뿐이라 갈래는 아직 만들지 않았습니다."
+why_en = "The post on why the internet splits data into pieces finds its answer in communications technology, so it does not belong in Economics. With only one post, there are no branches yet."
 
 [[log]]
 date = 2026-12-31
 change = "기술 글을 통신망, 여러 벌 두기, 서버 운영 세 갈래로 묶고, 첫 화면의 모양을 바꿨습니다."
+change_en = "Grouped the technology posts into three branches, Networks, Keeping copies and Running servers, and changed the look of the home page."
 why = "기술 글이 일곱 편이 되었는데 묶이지 않은 채 늘어서 있었고, 글마다 긋던 선이 늘어나 블로그 이름을 덮었습니다. 이제 줄기 하나에서 갈래가 나오고, 글이 12편을 넘으면 분야, 갈래, 최근 글 세 편만 보입니다."
+why_en = "There were seven technology posts standing in a row without being grouped, and as the line drawn to each post multiplied, the lines covered the name of the blog. Now the branches grow out of a single trunk, and once there are more than 12 posts, only the fields, the branches and the three latest posts are shown."

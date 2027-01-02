@@ -25,6 +25,7 @@
 [[fields]]
 id = "money"
 name = "경제"
+name_en = "Economics"
 posts = ["government-bond"]
 
 [[log]]
