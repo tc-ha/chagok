@@ -47,7 +47,7 @@ posts = ["voting-computers", "twitter-timeline"]
 id = "running-servers"
 name = "서버 운영"
 learned = "서버에 문제가 생겼을 때 피해의 크기는 무엇을 먼저 하느냐에 달려 있다."
-posts = ["graceful-shutdown", "rollback-first", "memory-limit", "ai-root-cause"]
+posts = ["graceful-shutdown", "rollback-first", "memory-limit", "ai-root-cause", "ai-one-token-at-a-time"]
 
 [[log]]
 date = 2026-12-25
