@@ -27,5 +27,7 @@
   {{- end }}
 </footer>
 {{ block "script" . }}{{ end }}
+{{- /* 방문 수를 세는 Cloudflare Web Analytics. 토큰은 페이지에 그대로 보이는 공개 값이다. */}}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0861ba1155d54e4b8d37227e498029e5"}'></script>
 </body>
 </html>
